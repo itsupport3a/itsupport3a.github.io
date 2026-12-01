@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT-Support</title>
+
+  <!-- Hier ist das Aussehen der Seite (CSS) -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      color: #222;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>IT-Support</h1>
+
+  <h2>Problem melden</h2>
+  <p>Schreib deinen Namen und dein Problem auf:</p>
+
+  <!--
+    
+  -->
+  <form id="meinFormular" action="https://formsubmit.co/it_support_keim_3a@proton.me" method="POST">
+
+    <!-- Der Betreff der E-Mail, die du bekommst -->
+    <input type="hidden" name="_subject" value="Neues IT-Problem">
+
+    <!-- Hier schreibt man seinen Namen rein (name="Name" erscheint in der E-Mail) -->
+    <input type="text" id="namensFeld" name="Name" placeholder="Dein Name">
+
+    <!-- Hier schreibt man das Problem rein (name="Problem" erscheint in der E-Mail) -->
+    <textarea id="problemFeld" name="Problem" placeholder="Was ist das Problem?"></textarea>
+
+    <p><a href="#" onclick="problemSenden(); return false;">Problem senden</a></p>
+  </form>
+
+  <!-- Hier ist die Funktion (JavaScript) -->
+  <script>
+    // Diese Funktion wird beim Klick auf den Link ausgeführt
+    function problemSenden() {
+      var feld = document.getElementById("problemFeld");
+      var name = document.getElementById("namensFeld");
+
+      // Wenn kein Name eingetippt wurde, wird nichts gesendet
+      if (name.value.trim() == "") {
+        alert("Bitte schreib zuerst deinen Namen auf.");
+        return;
+      }
+
+      // Wenn kein Problem eingetippt wurde, wird nichts gesendet
+      if (feld.value.trim() == "") {
+        alert("Bitte schreib zuerst dein Problem auf.");
+        return;
+      }
+
+      // Das Formular abschicken, dann kommt die E-Mail bei dir an
+      document.getElementById("meinFormular").submit();
+    }
+  </script>
+
+</body>
+</html>
